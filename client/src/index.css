@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00C2FF;
+  --color-secondary: #1FD66B;
+  --color-accent: #7CF9FF;
+  --color-dark: #050816;
+  --color-darker: #02040a;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* 3D isometric utility classes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.translate-z-10 { transform: translateZ(30px); }
+.translate-z-20 { transform: translateZ(60px); }
+.-translate-z-10 { transform: translateZ(-30px); }
+
+.animate-spin-slow {
+  animation: spin 20s linear infinite;
+}
+.animate-spin-slow-reverse {
+  animation: spin 25s linear infinite reverse;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-data-flow {
+  animation: dataFlow 1.5s linear infinite;
+}
+
+@keyframes dataFlow {
+  to { stroke-dashoffset: -45; }
+}
+
+/* --- Premium Background Effects --- */
+.bg-mesh {
+  background: radial-gradient(circle at 15% 50%, rgba(0, 194, 255, 0.08), transparent 30%),
+              radial-gradient(circle at 85% 30%, rgba(31, 214, 107, 0.08), transparent 30%);
+}
+
+.blob {
+  position: absolute;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.3;
+  animation: float 12s infinite ease-in-out alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-40px) scale(1.1); }
+}
+
+/* --- Laptop Mockup --- */
+.laptop-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.laptop-screen {
+  background: #02040a;
+  border: 14px solid #1a1a24;
+  border-bottom: 24px solid #2a2a36;
+  border-radius: 16px 16px 0 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  aspect-ratio: 16/10;
+}
+.laptop-base {
+  height: 20px;
+  background: #2a2a36;
+  border-radius: 0 0 16px 16px;
+  position: relative;
+  width: 112%;
+  left: -6%;
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,0.5), 0 20px 40px rgba(0,0,0,0.4);
+}
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 6px;
+  background: #1a1a24;
+  border-radius: 0 0 6px 6px;
+}
