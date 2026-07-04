@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { useSocket } from './useSocket';
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = import.meta.env.PROD ? 'https://aquasmart-k7by.onrender.com/api' : 'http://localhost:3000/api';
 
 export const useSensorData = () => {
   const { socket, isConnected } = useSocket();
