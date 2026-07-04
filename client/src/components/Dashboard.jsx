@@ -214,12 +214,12 @@ export default function Dashboard() {
             )}
           </div>
           <div className="text-4xl font-black text-white mb-2 font-mono tracking-tight">
-             <AnimatedNumber value={sensorData.moisture} suffix="%" decimals={1} />
+             <AnimatedNumber value={Math.min(sensorData.moisture, 100)} suffix="%" decimals={1} />
           </div>
           <div className="text-xs text-gray-400 font-medium mb-5">+12% Today</div>
           
           <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
-            <div className={`h-full transition-all duration-700 ease-out ${sensorData.moisture >= 40 ? 'bg-[#1FD66B]' : 'bg-red-500'}`} style={{ width: `${sensorData.moisture}%` }}></div>
+            <div className={`h-full transition-all duration-700 ease-out ${sensorData.moisture >= 40 ? 'bg-[#1FD66B]' : 'bg-red-500'}`} style={{ width: `${Math.min(sensorData.moisture, 100)}%` }}></div>
           </div>
         </motion.div>
 
@@ -237,14 +237,14 @@ export default function Dashboard() {
             )}
           </div>
           <div className="text-4xl font-black text-white mb-2 font-mono tracking-tight">
-             <AnimatedNumber value={sensorData.waterTank} suffix="%" decimals={1} />
+             <AnimatedNumber value={Math.min(sensorData.waterTank, 100)} suffix="%" decimals={1} />
           </div>
           <div className="text-xs text-gray-400 font-medium mb-5">
-             <AnimatedNumber value={sensorData.waterTank * 10} suffix="L Remaining" />
+             <AnimatedNumber value={Math.min(sensorData.waterTank, 100) * 10} suffix="L Remaining" />
           </div>
           
           <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
-            <div className="bg-[#00C2FF] h-full transition-all duration-700 ease-out" style={{ width: `${sensorData.waterTank}%` }}></div>
+            <div className="bg-[#00C2FF] h-full transition-all duration-700 ease-out" style={{ width: `${Math.min(sensorData.waterTank, 100)}%` }}></div>
           </div>
         </motion.div>
 
@@ -258,12 +258,12 @@ export default function Dashboard() {
              <span className="flex items-center gap-1 text-xs font-semibold text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded-full">Harvesting</span>
           </div>
           <div className="text-4xl font-black text-white mb-2 font-mono tracking-tight">
-             <AnimatedNumber value={sensorData.rainwaterTank} suffix="%" decimals={1} />
+             <AnimatedNumber value={Math.min(sensorData.rainwaterTank, 100)} suffix="%" decimals={1} />
           </div>
           <div className="text-xs text-cyan-400 font-medium mb-5">Ready to filter</div>
           
           <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
-            <div className="bg-cyan-400 h-full transition-all duration-700 ease-out" style={{ width: `${sensorData.rainwaterTank}%` }}></div>
+            <div className="bg-cyan-400 h-full transition-all duration-700 ease-out" style={{ width: `${Math.min(sensorData.rainwaterTank, 100)}%` }}></div>
           </div>
         </motion.div>
 
